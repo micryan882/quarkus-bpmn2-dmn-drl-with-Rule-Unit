@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+             xmlns:kie="https://kie.org/dmn/extensions/1.0"
+             expressionLanguage="https://www.omg.org/spec/DMN/20180521/FEEL/"
+             typeLanguage="https://www.omg.org/spec/DMN/20180521/FEEL/"
+             namespace="risk"
+             id="risk"
+             name="risk">
+  <itemDefinition id="_8D62F17C-F38A-45C3-8C97-E251F85F936A" name="loan" isCollection="false"
+                  typeLanguage="https://www.omg.org/spec/DMN/20180521/FEEL/">
+    <itemComponent id="_107DF31F-3756-4FBA-A551-5BFADF809B77" name="risk" isCollection="false"
+                   typeLanguage="https://www.omg.org/spec/DMN/20180521/FEEL/">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_4739D97F-5357-4BE2-90C9-8E5D0A3F0577" name="salary" isCollection="false"
+                   typeLanguage="https://www.omg.org/spec/DMN/20180521/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_403DAD36-3C77-4560-81A3-1F4FA8E12A3E" name="age" isCollection="false"
+                   typeLanguage="https://www.omg.org/spec/DMN/20180521/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <inputData name="loan" id="_1F354F5C-7881-4720-B589-2E4AFF8E55C7">
+    <variable name="loan" id="_FABC6287-CC43-4BAD-95FF-C7C2ACCA0063" typeRef="loan"/>
+  </inputData>
+  <decision name="risk" id="_18CB891A-17DF-4FD5-85E3-DAC3A0011C8D">
+    <variable name="risk" id="_5559B15C-99B4-4BE6-97D4-FC612CDB5566" typeRef="string"/>
+    <informationRequirement id="_29EC4CFF-2D56-4AC2-9EBC-5243F6044DE1">
+      <requiredInput href="#_1F354F5C-7881-4720-B589-2E4AFF8E55C7"/>
+    </informationRequirement>
+    <decisionTable id="_C5C2BBCA-63C4-4285-ADE9-BE0B32DE0DA4" hitPolicy="UNIQUE" label="risk">
+      <input id="_A59BF63E-6B36-4A5A-A4B2-09A64ED949DD">
+        <inputExpression id="_583CE47A-F00C-404C-AA13-1789892EAE7F">
+          <text>loan.salary</text>
+        </inputExpression>
+      </input>
+      <input id="_AAFAD732-4B3A-49CE-8903-E46E82D637B7">
+        <inputExpression id="_BFC4C451-0B22-4BE7-BD07-F0F074328AA7">
+          <text>loan.age</text>
+        </inputExpression>
+      </input>
+      <output id="_0059CB1A-20FD-4CE9-9364-8CF50A929BB6" name="risk" typeRef="string"/>
+      <annotation name="Annotations"/>
+      <rule id="_D669E164-F188-480B-BF75-44F254E5BA45">
+        <inputEntry id="_45954638-0795-4A90-883A-B5A28BEB469B">
+          <text>&lt;100</text>
+        </inputEntry>
+        <inputEntry id="_5DEDCEE6-F550-4957-A89B-88AD35D4C78D">
+          <text>&lt;10</text>
+        </inputEntry>
+        <outputEntry id="_B241A790-52D4-4933-80FC-3C85FBCBF2F7">
+          <text>&quot;MEDIUM&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_9DB34A65-3526-4C59-87D3-2FC003F062C9" name="Default DRD">
+      <dmndi:DMNShape id="_2FA3FC8D-E852-4CE9-80BA-12E4CDBCCA27"
+                      dmnElementRef="_1F354F5C-7881-4720-B589-2E4AFF8E55C7">
+        <dc:Bounds x="260" y="180" width="160" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_8D307790-FF4A-410C-86F9-F59667ABD7A9"
+                      dmnElementRef="_18CB891A-17DF-4FD5-85E3-DAC3A0011C8D">
+        <dc:Bounds x="420" y="420" width="160" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_D01E1F7F-02AE-4F0F-A8C5-57886465B80E"
+                     dmnElementRef="_29EC4CFF-2D56-4AC2-9EBC-5243F6044DE1"
+                     sourceElement="_2FA3FC8D-E852-4CE9-80BA-12E4CDBCCA27"
+                     targetElement="_8D307790-FF4A-410C-86F9-F59667ABD7A9">
+        <di:waypoint x="340" y="220"/>
+        <di:waypoint x="500" y="460"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
